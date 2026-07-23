@@ -23,7 +23,7 @@ public final class Models {
     }
 
     public record AdvertisementCreateRequest(String title, String description, Double price,
-                                               Long categoryId, Long cityId, List<String> imagePaths) {
+                                               Long categoryId, Long cityId) {
     }
 
     public record AdvertisementUpdateRequest(String title, String description, Double price,
@@ -67,11 +67,11 @@ public final class Models {
 
     public record AdvertisementResponse(Long id, String title, String description, double price, String status,
                                          String rejectionReason, CategoryResponse category, CityResponse city,
-                                         UserResponse owner, List<String> images, LocalDateTime createdAt) {
+                                         UserResponse owner, LocalDateTime createdAt) {
     }
 
     public record AdvertisementSummaryResponse(Long id, String title, double price, String categoryName,
-                                                 String cityName, String status, String thumbnail,
+                                                 String cityName, String status,
                                                  LocalDateTime createdAt) {
     }
 

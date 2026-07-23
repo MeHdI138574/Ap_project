@@ -74,11 +74,6 @@ public final class AdDetailView {
         description.setWrapText(true);
         description.setPrefRowCount(5);
 
-        String imagesText = ad.images() == null || ad.images().isEmpty()
-                ? "بدون تصویر"
-                : String.join(" ، ", ad.images());
-        Label images = new Label("تصاویر: " + imagesText);
-        images.setWrapText(true);
 
         UserResponse owner = ad.owner();
         Label ownerLabel = new Label(String.format("فروشنده: %s  (میانگین امتیاز: %.1f از %d نظر)",
@@ -141,7 +136,7 @@ public final class AdDetailView {
             actions.getChildren().addAll(favBtn, chatBtn, rateBtn);
         }
 
-        content.getChildren().addAll(title, price, meta, description, images, ownerLabel, actions);
+        content.getChildren().addAll(title, price, meta, description, ownerLabel, actions);
     }
 
     private static void showRatingDialog(Long adId) {

@@ -55,8 +55,6 @@ public final class AdFormView {
         ComboBox<CityResponse> cityBox = new ComboBox<>();
         cityBox.setPromptText("شهر را انتخاب کنید");
 
-        TextField imagesField = new TextField();
-        imagesField.setPromptText("آدرس تصاویر با کاما جدا شوند (اختیاری، مثال: img1.jpg,img2.jpg)");
 
         if (editMode) {
             titleField.setText(existing.title());
@@ -118,9 +116,6 @@ public final class AdFormView {
                 return;
             }
 
-            List<String> imagePaths = imagesField.getText().isBlank()
-                    ? List.of()
-                    : Arrays.stream(imagesField.getText().split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList();
 
             submitBtn.setDisable(true);
             statusLabel.setText("در حال ذخیره...");
@@ -134,7 +129,7 @@ public final class AdFormView {
                                 AdvertisementResponse.class);
                     } else {
                         ApiClient.post("/api/ads",
-                                new AdvertisementCreateRequest(titleText, descText, finalPrice, category.id(), city.id(), imagePaths),
+                                new AdvertisementCreateRequest(titleText, descText, finalPrice, category.id(), city.id()),
                                 AdvertisementResponse.class);
                     }
                     Platform.runLater(() -> {
@@ -152,7 +147,7 @@ public final class AdFormView {
             }).start();
         });
 
-        form.getChildren().addAll(title, titleField, descField, priceField, categoryBox, cityBox, imagesField, submitBtn, statusLabel);
+        form.getChildren().addAll(title, titleField, descField, priceField, categoryBox, cityBox, submitBtn, statusLabel);
         root.setCenter(form);
         return root;
     }
